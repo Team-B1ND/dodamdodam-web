@@ -47,7 +47,7 @@ const LoginForm = () => {
           />
           <p className="flex items-center justify-end gap-1 text-label font-medium text-text-tertiary">
             비밀번호를 잊으셨나요?{" "}
-            <TextButton size="small" onClick={openModal}>
+            <TextButton type="button" size="small" onClick={openModal}>
               비밀번호 재설정
             </TextButton>
           </p>
