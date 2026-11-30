@@ -1,4 +1,4 @@
-import { FilledButton, TextButton, TextField, useOverlay } from "@b1nd/dodam-design-system/components";
+import { FilledButton, TextField, useOverlay } from "@b1nd/dodam-design-system/components";
 import { useLogin } from "../hooks/useLogin";
 import ResetPasswordModal from "@/features/login/ui/ResetPasswordModal";
 
@@ -47,9 +47,12 @@ const LoginForm = () => {
           />
           <p className="flex items-center justify-end gap-1 text-label font-medium text-text-tertiary">
             비밀번호를 잊으셨나요?{" "}
-            <TextButton size="small" onClick={openModal}>
+            <button
+              type="button"
+              onClick={openModal}
+              className="flex h-8 items-center justify-center rounded-extrasmall px-3 text-caption2 font-bold text-text-secondary cursor-pointer hover:bg-fill-secondary">
               비밀번호 재설정
-            </TextButton>
+            </button>
           </p>
         </div>
       </div>
