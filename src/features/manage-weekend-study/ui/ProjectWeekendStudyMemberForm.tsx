@@ -14,7 +14,7 @@ import { useApplyProjectWeekendStudy } from "../hooks/useApplyProjectWeekendStud
 type MemberType = "personal" | "team";
 
 const ProjectWeekendStudyMemberForm = () => {
-  const { form, selection, clearMembers } = useApplyProjectWeekendStudy();
+  const { form, selection } = useApplyProjectWeekendStudy();
   const [keyword, setKeyword] = useState("");
   const debouncedKeyword = useDebounce(keyword);
   const [segment, setSegment] = useState<SegmentedButtonData[]>([
@@ -27,7 +27,6 @@ const ProjectWeekendStudyMemberForm = () => {
     if (type === memberType) return;
     setMemberType(type as MemberType);
     setKeyword("");
-    clearMembers();
   };
 
   return (
