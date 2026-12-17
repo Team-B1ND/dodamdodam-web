@@ -64,8 +64,6 @@ export const useApplyProjectWeekendStudy = () => {
     });
   };
 
-  const clearMembers = () => setForm({ ...form, members: [] });
-
   const validateInfo = () => {
     if (!form.roomId || form.periods.length === 0) {
       return "희망하는 실과 시간을 선택해주세요.";
@@ -136,7 +134,6 @@ export const useApplyProjectWeekendStudy = () => {
     selectCell,
     handleStringChange,
     selection: { handleMember, handleMembers, isSelected },
-    clearMembers,
     submit,
     isPending,
     editingId,

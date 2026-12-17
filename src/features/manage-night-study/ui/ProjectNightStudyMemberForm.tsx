@@ -12,7 +12,7 @@ import {
 } from "@b1nd/dodam-design-system/components";
 
 const ProjectNightStudyMemberForm = () => {
-  const { form, handleMember, handleMembers, clearMembers, isSelected } =
+  const { form, handleMember, handleMembers, isSelected } =
     useApplyProjectNightStudy();
   const selection = { handleMember, handleMembers, isSelected };
   const [keyword, setKeyword] = useState("");
@@ -35,7 +35,6 @@ const ProjectNightStudyMemberForm = () => {
 
     setMemberType(type);
     setKeyword("");
-    clearMembers();
   };
 
   return (
