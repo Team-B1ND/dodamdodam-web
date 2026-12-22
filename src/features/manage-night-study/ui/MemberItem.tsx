@@ -18,7 +18,7 @@ const MemberItem = ({ data, selected, handleSelect }: Props) => {
       <ProfileImage
         src={data.profileImage}
         alt={`${data.name}의 프로필 사진`}
-        className="w-8 h-8 rounded-full"
+        className="size-8 rounded-full object-cover"
         size={32}
       />
       <div>
