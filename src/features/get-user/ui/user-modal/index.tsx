@@ -30,7 +30,7 @@ const UserProfileModal = () => {
         내 프로필
       </p>
       <section className="flex flex-col items-center gap-2">
-        <ProfileImage src={data.profileImage} alt="프로필 이미지" className="rounded-full" width={96} size={96} />
+        <ProfileImage src={data.profileImage} alt="프로필 이미지" className="size-24 rounded-full object-cover" size={96} />
         <div className="flex flex-col items-center">
           <p className="text-heading2 font-bold text-text-primary">
             {data.name}
