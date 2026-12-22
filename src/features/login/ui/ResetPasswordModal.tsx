@@ -16,6 +16,11 @@ const ResetPasswordModal = ({ onClose }: { onClose: () => void }) => {
     isRequestPhoneVerificationPending, isConfirmPhoneVerificationPending,
   } = usePhoneVerification("", { requireChangedPhone: false });
 
+  const handlePhoneChange = (value: string) => {
+    if (isRequestPhoneVerificationPending || isConfirmPhoneVerificationPending) return;
+    setPhone(value);
+  };
+
   const submit = () => {
     if (!isPhoneVerified || isPending) return;
     if (newPassword.length < 6 || !isValidPassword(newPassword)) {
@@ -32,7 +37,7 @@ const ResetPasswordModal = ({ onClose }: { onClose: () => void }) => {
   return (
     <div className="small-container flex flex-col gap-5 w-100 max-w-full">
       <p className="text-heading2 font-bold text-text-primary">비밀번호 재설정</p>
-      <TextField label="전화번호" type="text" value={phone} onChange={(e) => setPhone(e.target.value)} disabled={isPhoneVerified || isRequestPhoneVerificationPending || isConfirmPhoneVerificationPending} />
+      <TextField label="전화번호" type="text" value={phone} onChange={(e) => handlePhoneChange(e.target.value)} />
       {!isPhoneVerified && (
         <FilledButton role="assistive" onClick={() => { void requestVerificationCode().catch(() => {}); }} disabled={isRequestPhoneVerificationPending || isConfirmPhoneVerificationPending || hasActiveVerification}>
           {isRequestPhoneVerificationPending ? "전송 중.." : hasActiveVerification ? `${verificationTimerText} 후 재전송 가능` : "인증번호 전송"}
